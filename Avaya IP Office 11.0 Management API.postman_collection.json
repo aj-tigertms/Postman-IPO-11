@@ -1,0 +1,1303 @@
+{
+	"info": {
+		"_postman_id": "6bebe3ff-fc8e-4198-8642-3376c7479066",
+		"name": "Avaya IP Office 11.0 Management API",
+		"description": "Postman collection for Avaya IP Office 11.0 Management API • Uses cookie jar to persist JSESSIONID • Replace {{baseUrl}}, {{ipAddress}}, {{credentials}}",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28091865"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/xml"
+							},
+							{
+								"key": "Authorization",
+								"value": "Basic {{credentials}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/WebManagement/ws/sdk/security/authenticate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"security",
+								"authenticate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Administration",
+			"item": [
+				{
+					"name": "Get ProvisionIPAddress",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/provisionIPAddress?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"provisionIPAddress"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update ProvisionIPAddress",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"response\": {\n    \"@status\": \"1\",\n    \"data\": {\n      \"ws_object\": {\n        \"ProvisionIPAddress\": {\n          \"IPAddress\": \"{{ipAddress}}\"\n        }\n      }\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/provisionIPAddress?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"provisionIPAddress"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Systems",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/systems?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"systems"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Systems",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/systems?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"systems"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Licenses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/licenses?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"licenses"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/users?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/users?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/users?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/users?ipaddress={{ipAddress}}&guid={{userGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{userGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Extensions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/extensions?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"extensions"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Extension",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/extensions?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"extensions"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Extension",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/extensions?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"extensions"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Extension",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/extensions?ipaddress={{ipAddress}}&guid={{extensionGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"extensions"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{extensionGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get HuntGroups",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/huntgroups?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"huntgroups"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create HuntGroup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/huntgroups?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"huntgroups"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update HuntGroup",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/huntgroups?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"huntgroups"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete HuntGroup",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/huntgroups?ipaddress={{ipAddress}}&guid={{huntGroupGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"huntgroups"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{huntGroupGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get SipLines",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/siplines?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"siplines"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create SipLine",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/siplines?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"siplines"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update SipLine",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/siplines?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"siplines"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete SipLine",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/siplines?ipaddress={{ipAddress}}&guid={{sipLineGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"siplines"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{sipLineGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get ShortCodes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/shortcodes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"shortcodes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create ShortCode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/shortcodes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"shortcodes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update ShortCode",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/shortcodes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"shortcodes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete ShortCode",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/shortcodes?ipaddress={{ipAddress}}&guid={{shortCodeGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"shortcodes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{shortCodeGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get IncomingCallRoutes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/incoming_call_routes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"incoming_call_routes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create IncomingCallRoute",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/incoming_call_routes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"incoming_call_routes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update IncomingCallRoute",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/incoming_call_routes?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"incoming_call_routes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete IncomingCallRoute",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/incoming_call_routes?ipaddress={{ipAddress}}&guid={{routeGuid}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"incoming_call_routes"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								},
+								{
+									"key": "guid",
+									"value": "{{routeGuid}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get OutgoingGroupIds",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/outgoing_group_ids?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"outgoing_group_ids"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get IncomingGroupIds",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Client",
+								"value": "Avaya-WebAdmin"
+							},
+							{
+								"key": "X-User-Agent",
+								"value": "Avaya-SDKUser"
+							}
+						],
+						"url": {
+							"raw": "/WebManagement/ws/sdk/admin/v1/incoming_group_ids?ipaddress={{ipAddress}}",
+							"path": [
+								"WebManagement",
+								"ws",
+								"sdk",
+								"admin",
+								"v1",
+								"incoming_group_ids"
+							],
+							"query": [
+								{
+									"key": "ipaddress",
+									"value": "{{ipAddress}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "Tigertms",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "Tiger1tmspw01",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://<IP_OFFICE_HOST>:7070",
+			"type": "string"
+		},
+		{
+			"key": "ipAddress",
+			"value": "<LAN1_IP_ADDRESS>",
+			"type": "string"
+		},
+		{
+			"key": "credentials",
+			"value": "<base64_username:password>",
+			"type": "string"
+		}
+	]
+}
